@@ -15,7 +15,11 @@ from typing import Union, Optional, List, Dict, Tuple, TextIO, Any
 warnings.simplefilter(action='ignore', category=FutureWarning)
 import pandas
 import requests
-import streamtologger
+try:
+    import streamtologger
+    HAS_STREAMTOLOGGER = True
+except ImportError:
+    HAS_STREAMTOLOGGER = False
 import tksheet
 
 is_windows: bool = platform.system() == "Windows"
@@ -753,8 +757,13 @@ class Nse:
                 sys.stdout = self.log_file
                 sys.stderr = self.log_file
             except AttributeError:
-                streamtologger.redirect(target="NSE-OCA.log",
-                                        header_format="[{timestamp:%Y-%m-%d %H:%M:%S} - {level:5}] ")
+                if HAS_STREAMTOLOGGER:
+                    streamtologger.redirect(target="NSE-OCA.log",
+                                            header_format="[{timestamp:%Y-%m-%d %H:%M:%S} - {level:5}] ")
+                else:
+                    self.log_file = open('NSE-OCA.log', 'a', buffering=1)
+                    sys.stdout = self.log_file
+                    sys.stderr = self.log_file
             self.logging = True
             print('----------Logging Started----------')
 
@@ -782,7 +791,10 @@ class Nse:
                 base_path: str = sys._MEIPASS
                 self.log_file.close()
             except AttributeError:
-                streamtologger._is_redirected = False
+                if HAS_STREAMTOLOGGER:
+                    streamtologger._is_redirected = False
+                else:
+                    self.log_file.close()
             self.logging = False
             self.options.entryconfig(self.options.index(9), label="Debug Logging: Off")
             messagebox.showinfo(title="Debug Logging Disabled", message="Errors will not be logged.")

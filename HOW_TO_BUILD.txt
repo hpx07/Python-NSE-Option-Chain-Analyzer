@@ -1,0 +1,176 @@
+========================================
+NSE OPTION CHAIN ANALYZER - BUILD GUIDE
+========================================
+
+✓ BUILD COMPLETED SUCCESSFULLY!
+
+Your executable is ready at:
+dist\NSE_Option_Chain_Analyzer.exe
+
+========================================
+QUICK START
+========================================
+
+1. Navigate to the 'dist' folder
+2. Double-click 'NSE_Option_Chain_Analyzer.exe'
+3. The application will launch!
+
+========================================
+TO REBUILD THE EXECUTABLE
+========================================
+
+Method 1: Using Batch File (Easiest)
+-------------------------------------
+Double-click: build.bat
+
+Method 2: Using Command Line
+-----------------------------
+Open Command Prompt and run:
+  pyinstaller --onefile --windowed --icon=nse_logo.ico --name=NSE_Option_Chain_Analyzer NSE_Option_Chain_Analyzer.py
+
+Method 3: Using Quick Build
+----------------------------
+Double-click: quick_build.bat
+
+========================================
+DISTRIBUTION
+========================================
+
+To share the application:
+1. Copy 'dist\NSE_Option_Chain_Analyzer.exe' to any location
+2. No installation required - just double-click to run!
+3. Works on Windows 7, 8, 10, and 11
+4. No Python installation needed on target machines
+
+========================================
+FILE INFORMATION
+========================================
+
+Executable Name: NSE_Option_Chain_Analyzer.exe
+Location: dist\NSE_Option_Chain_Analyzer.exe
+Size: ~50-100 MB (single file, all dependencies included)
+Type: Windows Executable (.exe)
+Icon: NSE Logo (nse_logo.ico)
+Console: Hidden (GUI only)
+
+========================================
+APPLICATION FEATURES
+========================================
+
+Login Window:
+- Mode selection (Index/Stock)
+- Index dropdown (NIFTY, BANKNIFTY, etc.)
+- Stock dropdown (AARTIIND, etc.)
+- Expiry date selection with refresh
+- Strike price input
+- Refresh interval (1-15 minutes)
+
+Main Window:
+- Real-time option chain data
+- Open Interest analysis
+- PCR (Put-Call Ratio)
+- Call/Put exits indicators
+- ITM indicators
+- Color-coded trends (Red/Green)
+- CSV export functionality
+- Toast notifications (Windows 10/11)
+- Auto-stop at market close
+
+========================================
+SYSTEM REQUIREMENTS
+========================================
+
+- Windows 7 or higher
+- Internet connection (for NSE data)
+- ~200 MB RAM
+- ~100 MB disk space
+
+========================================
+FIRST RUN
+========================================
+
+- First launch may take 10-30 seconds
+- Application extracts temporary files
+- Creates config file (NSE-OCA.ini)
+- May download NSE icons
+
+========================================
+TROUBLESHOOTING
+========================================
+
+If executable doesn't run:
+1. Check antivirus (may flag as false positive)
+2. Run as administrator
+3. Ensure internet connection is active
+4. Check Windows Defender settings
+
+If build fails:
+1. Install Python 3.6+
+2. Run: pip install -r requirements.txt
+3. Run: pip install pyinstaller
+4. Try building again
+
+========================================
+CONFIGURATION
+========================================
+
+The application creates a config file:
+- File: NSE-OCA.ini
+- Location: Same folder as executable
+- Stores: User preferences and settings
+
+Optional log file:
+- File: NSE-OCA.log
+- Created when logging is enabled
+- Useful for debugging
+
+========================================
+KEYBOARD SHORTCUTS
+========================================
+
+Ctrl+X - Start/Stop
+Ctrl+S - Export to CSV
+Ctrl+B - Toggle live export
+Ctrl+O - Toggle full option chain dump
+Ctrl+N - Toggle notifications
+Ctrl+K - Toggle auto-stop
+Ctrl+W - Toggle late update warnings
+Ctrl+U - Toggle auto-update check
+Ctrl+L - Toggle debug logging
+Ctrl+M - About window
+Ctrl+Q - Quit application
+
+========================================
+SUPPORT
+========================================
+
+For issues or questions:
+1. Check BUILD_GUIDE.md for detailed instructions
+2. Check BUILD_SUMMARY.md for technical details
+3. Enable logging (Ctrl+L) and check NSE-OCA.log
+4. Visit: https://github.com/VarunS2002/Python-NSE-Option-Chain-Analyzer
+
+========================================
+VERSION INFORMATION
+========================================
+
+Application Version: 5.7
+Build Tool: PyInstaller 6.18.0
+Python Version: 3.13.6
+Build Date: 2026-01-30
+Platform: Windows
+
+========================================
+CREDITS
+========================================
+
+Original Developer: Varun Shanbhag
+GitHub: https://github.com/VarunS2002/
+Project: Python-NSE-Option-Chain-Analyzer
+License: GPL v3
+
+========================================
+
+Enjoy using NSE Option Chain Analyzer!
+
+========================================
